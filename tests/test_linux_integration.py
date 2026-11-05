@@ -52,6 +52,9 @@ class LinuxIntegration(unittest.TestCase):
                 name="WayPTT integration fixture",
                 bustype=e.BUS_VIRTUAL,
             )
+            if mouse.device is None:
+                mouse.close()
+                self.skipTest("No access to the virtual event node; install 70-wayptt.rules")
             Config(devices=(mouse.device.path,)).save(root / "config/wayptt/config.toml")
             process = None
 
@@ -152,3 +155,4 @@ class LinuxIntegration(unittest.TestCase):
                     process.wait(timeout=10)
                 if mouse:
                     mouse.close()
+

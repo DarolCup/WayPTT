@@ -116,5 +116,14 @@ sudo udevadm trigger --subsystem-match=misc
 из основного README. Запуск в Toolbox/Flatpak не заменяет доступ к устройствам
 и графической сессии хоста; этот вариант автоматическими проверками не покрыт.
 
+## Проверки версии 0.2.0
+
+Проверены сборка в Fedora 45 / Python 3.15, автотесты выбора KDialog
+для настроек, меню трея через отдельную D-Bus шину и установка в изолированную домашнюю
+папку (системные команды при этой проверке подменены). CI также проверяет Python
+3.11–3.15. Физическая мышь и микрофон при этих проверках не использовались.
+Полный тест uinput требует доступа к создаваемым `/dev/input/event*`;
+для него предварительно установите правило udev из проекта.
+
 Документация: [KDialog](https://develop.kde.org/docs/administration/kdialog/),
 [pulseaudio-utils в Fedora](https://packages.fedoraproject.org/pkgs/pulseaudio/pulseaudio-utils/).

@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     container: fedora:latest
     steps:
-      - run: dnf install -y git python3 python3-pip python3-devel gcc kernel-headers kdialog pulseaudio-utils
+      - run: dnf install -y git python3 python3-pip python3-devel gcc kernel-headers kdialog pulseaudio-utils dbus-daemon
       - uses: actions/checkout@v4
       - run: python3 -m venv /tmp/wayptt-test
       - run: /tmp/wayptt-test/bin/pip install . ruff build
@@ -56,5 +56,5 @@ jobs:
           sha256sum "$asset" > "$asset.sha256"
           gh release create "$tag" "$asset" "$asset.sha256" \
             --target "$GITHUB_SHA" --title "WayPTT $version — Fedora KDE Plasma" \
-            --notes-file CHANGELOG.md
+            --notes-file RELEASE_NOTES.md
 

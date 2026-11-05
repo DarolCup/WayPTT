@@ -1,6 +1,7 @@
 import argparse
 import json
 import logging
+import os
 import shutil
 import socket
 import subprocess
@@ -50,13 +51,35 @@ def waybar_status():
     return {"text": labels[kind], "class": kind, "tooltip": tooltip}
 
 
-def choose(prompt, choices=()):
+def choose(prompt, choices=(), *, editable=False):
+    desktop = os.environ.get("XDG_CURRENT_DESKTOP", "").upper().split(":")
+    kdialog = shutil.which("kdialog")
+    if kdialog and ("KDE" in desktop or not (shutil.which("wofi") or shutil.which("rofi"))):
+        choices = list(dict.fromkeys(choices))
+        custom = "Другое… (ввести evdev-код)"
+        args = ["kdialog", "--title", "WayPTT"]
+        if not choices:
+            args += ["--inputbox", prompt, ""]
+        else:
+            args += ["--default", choices[0], "--combobox", prompt, *choices]
+            if editable:
+                args.append(custom)
+        result = subprocess.run(args, text=True, capture_output=True)
+        value = result.stdout.strip() if result.returncode == 0 else ""
+        if editable and value == custom:
+            result = subprocess.run(
+                ["kdialog", "--title", "WayPTT", "--inputbox", prompt, choices[0]],
+                text=True,
+                capture_output=True,
+            )
+            value = result.stdout.strip() if result.returncode == 0 else ""
+        return value
     if shutil.which("wofi"):
         args = ["wofi", "--dmenu", "--prompt", prompt]
     elif shutil.which("rofi"):
         args = ["rofi", "-dmenu", "-p", prompt]
     else:
-        raise RuntimeError("Install wofi or rofi for the settings menu")
+        raise RuntimeError("Install kdialog (KDE Plasma), wofi or rofi for the settings menu")
     result = subprocess.run(args, input="\n".join(choices), text=True, capture_output=True)
     return result.stdout.strip() if result.returncode == 0 else ""
 
@@ -93,7 +116,7 @@ def edit_binding(setting):
         )
         prompt = "Кнопка разговора (evdev)"
     while True:
-        value = choose(prompt, choices)
+        value = choose(prompt, choices, editable=True)
         if not value:
             return
         try:
@@ -217,3 +240,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

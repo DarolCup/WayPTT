@@ -1,0 +1,12 @@
+[Unit]
+Description=WayPTT standalone Waybar indicator
+After=wayptt.service graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/waybar --config %h/.local/share/wayptt/waybar-panel.jsonc --style %h/.local/share/wayptt/waybar.css
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,11 @@
+// Merge this module into your Waybar config, then add "custom/ptt" to modules-right.
+{
+  "custom/ptt": {
+    "exec": "~/.local/bin/wayptt waybar --watch",
+    "return-type": "json",
+    "restart-interval": 2,
+    "on-click": "~/.local/bin/wayptt toggle",
+    "on-click-right": "~/.local/bin/wayptt menu",
+    "escape": true
+  }
+}

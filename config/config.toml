@@ -1,0 +1,18 @@
+# Linux evdev names; the last key activates the toggle (no autorepeat).
+# SUPER + U. Use KEY_RIGHTMETA if you prefer the right Super key.
+toggle = "KEY_LEFTMETA+KEY_U"
+
+# Lower side button: BTN_SIDE (275). Upper: BTN_EXTRA (276).
+# Other examples: BTN_MIDDLE, KEY_F9. Only a single talk key is supported.
+talk = "BTN_SIDE"
+
+# Empty = auto-discover. Prefer stable /dev/input/by-id/*-event-* paths.
+# When listing manually, include BOTH your keyboard and mouse event nodes.
+devices = []
+
+# all = all non-monitor capture sources. default = default source only.
+audio_scope = "all"
+
+# Reserve the talk button exclusively for PTT, even when the mode is off.
+# Set false to restore its normal action while PTT is disabled.
+reserve_talk = true

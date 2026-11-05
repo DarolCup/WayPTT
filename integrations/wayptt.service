@@ -1,0 +1,22 @@
+[Unit]
+Description=WayPTT system-wide Push-To-Talk
+After=pipewire-pulse.service
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/wayptt daemon
+ExecStopPost=%h/.local/bin/wayptt safe-stop
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=10
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.config/wayptt %t/wayptt
+RuntimeDirectory=wayptt
+RuntimeDirectoryPreserve=yes
+
+[Install]
+WantedBy=graphical-session.target

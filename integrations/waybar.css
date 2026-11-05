@@ -1,0 +1,11 @@
+#custom-ptt {
+    padding: 0 12px;
+    border-radius: 8px;
+    margin: 3px;
+    font-weight: bold;
+}
+#custom-ptt.off { color: #a6adc8; }
+#custom-ptt.muted { color: #f9e2af; background: #313244; }
+#custom-ptt.talking { color: #a6e3a1; background: #313244; }
+#custom-ptt.error, #custom-ptt.offline { color: #f38ba8; }
+window#waybar.wayptt { background: transparent; }

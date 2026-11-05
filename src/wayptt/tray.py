@@ -1,6 +1,6 @@
 """StatusNotifierItem and DBusMenu integration, independent of a GUI toolkit."""
 
-# D-Bus signatures in annotations are interpreted by dbus-next, not Python.
+# D-Bus signatures in annotations are interpreted by dbus-fast, not Python.
 # ruff: noqa: F722, F821
 import asyncio
 import contextlib
@@ -9,9 +9,9 @@ import signal as posix_signal
 import sys
 from pathlib import Path
 
-from dbus_next import Message, MessageType, PropertyAccess, Variant
-from dbus_next.aio import MessageBus
-from dbus_next.service import ServiceInterface, dbus_property, method, signal
+from dbus_fast import Message, MessageType, PropertyAccess, Variant
+from dbus_fast.aio import MessageBus
+from dbus_fast.service import ServiceInterface, dbus_property, method, signal
 
 from .cli import request
 
@@ -325,7 +325,7 @@ class Tray:
     async def run(self):
         self.bus = await MessageBus().connect()
         name = await self.bus.request_name("org.kde.StatusNotifierItem.wayptt")
-        from dbus_next.constants import RequestNameReply
+        from dbus_fast.constants import RequestNameReply
 
         if name not in (RequestNameReply.PRIMARY_OWNER, RequestNameReply.ALREADY_OWNER):
             self.bus.disconnect()
@@ -364,3 +364,4 @@ class Tray:
                 task.cancel()
             await asyncio.gather(*self.tasks, return_exceptions=True)
             self.bus.disconnect()
+

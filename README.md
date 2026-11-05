@@ -282,7 +282,7 @@ uv pip install --python .venv/bin/python -e . ruff
 WAYPTT_TEST_UINPUT=1 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-CI проверяет Python 3.11–3.14. Интеграционный тест в CI пропускается без явного флага.
+CI проверяет Python 3.11–3.15. Интеграционный тест в CI пропускается без явного флага.
 
 ## Удаление
 

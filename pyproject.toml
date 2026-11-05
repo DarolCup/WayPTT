@@ -9,7 +9,7 @@ description = "System-wide hold-to-talk for Linux and Wayland"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-dependencies = ["evdev>=1.9,<2", "dbus-next>=0.2.3,<0.3"]
+dependencies = ["evdev>=1.9,<2", "dbus-fast>=5.2,<6"]
 
 [project.scripts]
 wayptt = "wayptt.cli:main"

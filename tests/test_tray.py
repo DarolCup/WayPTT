@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from dbus_next.signature import SignatureTree
+from dbus_fast.signature import SignatureTree
 
 from wayptt.tray import Tray
 
@@ -52,3 +52,4 @@ class TrayTests(unittest.IsolatedAsyncioTestCase):
         with patch("wayptt.tray.asyncio.create_subprocess_exec") as launch:
             await app.action(3)
             launch.assert_not_called()
+
